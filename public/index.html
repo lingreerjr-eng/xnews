@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ollama Browser Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Ollama Browser Agent</h1>
+        <p>
+          Use the controls below to instruct the automation agent. Start Chrome with
+          <code>--remote-debugging-port=9222</code> and keep Ollama running locally.
+        </p>
+      </header>
+
+      <section class="controls">
+        <label for="instruction">Instruction</label>
+        <textarea id="instruction" rows="4" placeholder="e.g. Search for automation frameworks and collect the first three results"></textarea>
+        <div class="button-row">
+          <button id="send" class="primary">Send instruction</button>
+          <button id="resume">Resume agent</button>
+          <button id="pause">Take back control</button>
+          <button id="reset" class="secondary">Reset session</button>
+        </div>
+      </section>
+
+      <section class="status-panel">
+        <div class="status-item">
+          <span class="label">Agent state</span>
+          <span id="agent-state" class="value">paused</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Pending actions</span>
+          <span id="pending-count" class="value">0</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Last plan</span>
+          <pre id="last-plan" class="plan"></pre>
+        </div>
+        <div class="status-item">
+          <span class="label">Errors</span>
+          <pre id="error-log" class="plan"></pre>
+        </div>
+      </section>
+
+      <section class="timeline">
+        <h2>Action timeline</h2>
+        <ul id="timeline"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
